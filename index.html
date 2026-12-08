@@ -50,7 +50,7 @@ button{font-family:inherit}
   display:flex;align-items:center;justify-content:center;font-size:15px;
 }
 .brand-txt{min-width:0}
-.brand-txt b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-0.03em;white-space:nowrap}
+.brand-txt b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-txt span{display:block;font-size:10px;color:var(--ui-mute);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
 .top-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
 .save-dot{font-size:10.5px;color:var(--ui-mute);white-space:nowrap;display:none}
@@ -144,28 +144,151 @@ button{font-family:inherit}
 .card-h h3{font-size:13.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.2}
 .card-h p{margin-left:auto;font-size:10.5px;color:var(--ui-mute);text-align:right;line-height:1.3}
 
-/* theme cards */
-.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.theme-card{
-  border:1px solid var(--ui-line);background:var(--ui-soft);border-radius:13px;
-  padding:6px 6px 9px;cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s;
+/* =========================================================
+   ROUTE : showroom / editor
+   ========================================================= */
+body[data-route="editor"] .showroom{display:none}
+body[data-route="showroom"] .editor-wrap{display:none}
+body[data-route="showroom"] .back-btn{display:none}
+body[data-route="showroom"] #topExport{display:none}
+body[data-route="showroom"] #saveDot{display:none !important}
+.back-btn{
+  display:flex;align-items:center;gap:5px;flex:0 0 auto;
+  padding:8px 12px 8px 10px;border-radius:999px;border:1px solid var(--ui-line);
+  background:#fff;color:var(--ui-ink);font-size:11.5px;font-weight:700;
+  cursor:pointer;white-space:nowrap;letter-spacing:-0.02em;
+  box-shadow:0 1px 3px rgba(60,45,30,.06);
 }
-.theme-card.on{border-color:var(--ui-ink);box-shadow:0 0 0 2px rgba(27,24,21,.08)}
-.theme-card b{display:block;font-size:10.5px;font-weight:700;margin-top:7px;letter-spacing:-0.03em}
-.theme-card small{display:block;font-size:8.5px;color:var(--ui-mute);letter-spacing:.02em;margin-top:1px}
-.th{display:block;height:64px;border-radius:8px;overflow:hidden;position:relative}
-.th i{position:absolute;display:block}
-.th-cream{background:#FAF8F5;box-shadow:inset 0 0 0 1px #E7E0D5}
-.th-cream .a{left:50%;top:12px;transform:translateX(-50%);width:26px;height:34px;background:#E8DFD1;border-radius:14px 14px 2px 2px}
-.th-cream .b{left:50%;top:50px;transform:translateX(-50%);width:34px;height:2px;background:#B08D57;opacity:.55}
-.th-mag{background:#fff;box-shadow:inset 0 0 0 1px #E7E0D5}
-.th-mag .a{left:0;top:0;width:100%;height:9px;background:#0D0D0D}
-.th-mag .b{left:6px;top:16px;width:34px;height:6px;background:#0D0D0D}
-.th-mag .c{left:6px;top:26px;width:22px;height:6px;background:#D9482B}
-.th-mag .d{left:6px;top:38px;width:46px;height:20px;background:#EDEAE4}
-.th-garden{background:#FBF4EC;box-shadow:inset 0 0 0 1px #EFE2D6}
-.th-garden .a{left:50%;top:11px;transform:translateX(-50%);width:28px;height:34px;background:#F1D9D2;border-radius:14px 14px 8px 8px}
-.th-garden .b{left:50%;top:49px;transform:translateX(-50%);width:16px;height:3px;border-radius:9px;background:#BF8A84}
+.back-btn:active{transform:scale(.98)}
+@media (max-width:420px){.back-btn{font-size:10.5px;padding:7px 10px 7px 8px}}
+@media (max-width:600px){
+  body[data-route="editor"] .brand{display:none}
+  body[data-route="editor"] #saveDot{display:none !important}
+}
+
+/* =========================================================
+   SHOWROOM (theme lookbook)
+   ========================================================= */
+.showroom{padding:0 0 34px}
+.sr-hero{max-width:980px;margin:0 auto;padding:32px 20px 22px;text-align:center}
+.sr-kicker{
+  font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.44em;
+  text-transform:uppercase;color:var(--ui-acc);margin-bottom:13px;
+}
+.sr-hero h1{
+  font-family:'Hahmlet','Nanum Myeongjo','AppleMyungjo',serif;font-weight:400;
+  font-size:clamp(22px,4.4vw,37px);line-height:1.42;letter-spacing:-0.02em;color:var(--ui-ink);
+}
+.sr-hero h1 em{font-style:normal;color:var(--ui-acc)}
+.sr-sub{max-width:430px;margin:12px auto 0;font-size:12.5px;line-height:1.8;color:var(--ui-mute);letter-spacing:-0.01em}
+.sr-meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.sr-meta span{
+  font-family:'Barlow Condensed',sans-serif;font-size:9.5px;letter-spacing:.16em;color:#7A7168;
+  border:1px solid var(--ui-line);background:#fff;border-radius:999px;padding:5px 10px;
+}
+.sr-meta span b{color:var(--ui-ink);font-weight:700}
+
+.sr-grid{max-width:1200px;margin:0 auto;padding:2px 12px 0;display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:600px){.sr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:2px 16px 0}}
+@media (min-width:1060px){.sr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:4px 22px 0}}
+
+.sr-card{
+  position:relative;display:flex;gap:12px;padding:11px;background:#fff;
+  border:1px solid var(--ui-line);border-radius:17px;text-align:left;
+  transition:box-shadow .2s,border-color .2s,transform .2s;
+}
+@media (hover:hover){.sr-card:hover{box-shadow:0 12px 28px rgba(60,45,30,.13);border-color:#D8CEBE;transform:translateY(-1px)}}
+.sr-no{position:absolute;top:9px;right:11px;font-family:'Barlow Condensed',sans-serif;font-size:9.5px;letter-spacing:.14em;color:#BCB3A9}
+.sr-phone{
+  flex:0 0 auto;width:112px;height:224px;border-radius:15px;padding:4px;
+  background:linear-gradient(160deg,#332D27,#161310);
+  box-shadow:0 7px 18px rgba(60,45,30,.2),inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.sr-mini{position:relative;width:100%;height:100%;border-radius:11px;overflow:hidden;background:#fff}
+.sr-mini-in{width:390px;transform-origin:top left;transform:scale(var(--s,.28));pointer-events:none}
+.sr-mini:after{content:"";position:absolute;inset:0;border-radius:11px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.sr-info{flex:1;min-width:0;display:flex;flex-direction:column;padding-top:1px}
+.sr-name b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-0.03em;line-height:1.3;padding-right:24px}
+.sr-name small{display:block;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ui-mute);margin-top:2px}
+.sr-blurb{margin-top:7px;font-size:10.8px;line-height:1.6;color:var(--ui-mute);letter-spacing:-0.01em}
+.sr-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}
+.sr-tags span{font-size:9px;padding:2.5px 6px;border-radius:999px;background:var(--ui-soft);border:1px solid var(--ui-line);color:#6E655C;white-space:nowrap;letter-spacing:-0.01em}
+.sr-venue{margin-top:6px;font-size:9.5px;line-height:1.5;color:#9A9188;letter-spacing:-0.01em}
+.sr-venue i{font-style:normal;color:var(--ui-acc);margin-right:3px}
+.sr-btns{margin-top:auto;padding-top:9px;display:flex;flex-direction:column;gap:5px}
+.sr-btn{
+  display:flex;align-items:center;justify-content:center;gap:5px;width:100%;
+  padding:8px 6px;border-radius:9px;border:1px solid var(--ui-ink);background:var(--ui-ink);color:#fff;
+  font-size:10.8px;font-weight:700;letter-spacing:-0.02em;cursor:pointer;white-space:nowrap;
+}
+.sr-btn.ghost{background:#fff;color:var(--ui-ink);border-color:var(--ui-line)}
+.sr-btn:active{transform:scale(.985)}
+.sr-foot{max-width:1200px;margin:16px auto 0;padding:0 20px;text-align:center;font-size:10px;color:#A2988E;line-height:1.75}
+
+/* =========================================================
+   THEME PEEK (full phone preview modal)
+   ========================================================= */
+.peek{
+  position:fixed;inset:0;z-index:85;display:none;background:rgba(20,16,12,.64);
+  padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  align-items:flex-end;justify-content:center;
+}
+.peek.open{display:flex}
+.peek-box{
+  width:100%;max-width:432px;background:#F7F3EC;border-radius:22px;padding:10px;
+  display:flex;flex-direction:column;gap:8px;height:min(90dvh,780px);max-height:94dvh;max-height:94vh;
+  box-shadow:0 30px 80px rgba(0,0,0,.42);
+}
+.peek-head{display:flex;align-items:center;gap:8px;padding:1px 4px 0}
+.peek-head b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-0.03em;line-height:1.25}
+.peek-head small{display:block;font-family:'Barlow Condensed',sans-serif;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ui-mute);margin-top:1px}
+.peek-head .x2{
+  margin-left:auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--ui-line);
+  background:#fff;color:var(--ui-ink);font-size:13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.peek-stage{flex:1;min-height:0;display:flex;justify-content:center;background:#E7E0D4;border-radius:15px;padding:8px;overflow:hidden}
+.peek-phone{
+  width:100%;max-width:330px;height:100%;min-height:300px;background:#fff;border-radius:20px;overflow:hidden;
+  contain:paint;
+  box-shadow:0 12px 30px rgba(60,45,30,.22),inset 0 0 0 1px rgba(0,0,0,.05);
+}
+.peek-scroll{width:100%;height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.peek-scroll::-webkit-scrollbar{display:none}
+.peek-bar{display:flex;gap:6px;align-items:center;padding:0 1px 1px}
+.peek-bar .chip{flex:0 0 auto;padding:8px 11px;font-size:10.5px}
+.peek-go{
+  flex:1;padding:11px 8px;border-radius:11px;border:0;background:var(--ui-ink);color:#fff;
+  font-size:12px;font-weight:700;cursor:pointer;letter-spacing:-0.02em;white-space:nowrap;
+}
+@media (min-width:1024px){.peek{align-items:center}.peek-box{max-width:472px}.peek-stage{padding:14px}.peek-phone{max-width:362px}}
+
+/* =========================================================
+   CURRENT THEME CARD (editor 01)
+   ========================================================= */
+.cur-theme{display:flex;gap:11px;align-items:center;margin-bottom:10px}
+.cur-thumb{
+  flex:0 0 auto;width:54px;height:92px;border-radius:9px;overflow:hidden;position:relative;
+  border:1px solid var(--ui-line);background:#fff;box-shadow:0 3px 10px rgba(60,45,30,.09);
+}
+.cur-thumb .sr-mini{position:absolute;inset:0}
+.cur-tx{min-width:0}
+.cur-tx b{display:block;font-size:13px;font-weight:700;letter-spacing:-0.03em}
+.cur-tx small{display:block;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ui-mute);margin-top:1px}
+.cur-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.cur-tags span{font-size:8.5px;padding:2px 6px;border-radius:999px;background:var(--ui-soft);border:1px solid var(--ui-line);color:#6E655C}
+.quick-row{display:flex;gap:5px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.quick-row::-webkit-scrollbar{display:none}
+.quick{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:5px 3px;border-radius:9px;border:1px solid var(--ui-line);background:var(--ui-soft);
+  cursor:pointer;width:47px;
+}
+.quick.on{border-color:var(--ui-ink);box-shadow:0 0 0 2px rgba(27,24,21,.07);background:#fff}
+.quick i{display:block;width:100%;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.quick span{font-size:7.5px;font-weight:700;color:var(--ui-mute);letter-spacing:-0.02em;white-space:nowrap}
+.quick.on span{color:var(--ui-ink)}
+.font-grid.four{grid-template-columns:repeat(4,1fr)}
 
 /* fields */
 .field{display:block;margin-bottom:9px}
@@ -335,15 +458,16 @@ button{font-family:inherit}
 }
 </style>
 </head>
-<body>
+<body data-route="showroom">
 <div class="app">
 
   <header class="top">
+    <button class="back-btn" id="backBtn" type="button">← 다른 테마 구경하기</button>
     <div class="brand">
-      <div class="brand-mark">✎</div>
+      <div class="brand-mark" id="brandMark">✎</div>
       <div class="brand-txt">
-        <b>청첩장 스튜디오</b>
-        <span>Self Design</span>
+        <b id="brandName">청첩장 스튜디오</b>
+        <span id="brandSub">10 Themes · Self Design</span>
       </div>
     </div>
     <div class="top-actions">
@@ -352,6 +476,25 @@ button{font-family:inherit}
     </div>
   </header>
 
+  <!-- ================= THEME SHOWROOM ================= -->
+  <section class="showroom" id="showroom">
+    <div class="sr-hero">
+      <p class="sr-kicker">Wedding Invitation Studio</p>
+      <h1>테마 <em>10가지</em>를 먼저 구경하고,<br>마음에 드는 걸로 시작하세요</h1>
+      <p class="sr-sub">각 카드의 폰 화면은 실제 청첩장을 그대로 줄여 놓은 미리보기예요. 미리보기에서 음악과 오프닝까지 확인하고, 고른 테마로 바로 만들 수 있어요.</p>
+      <div class="sr-meta">
+        <span><b>10</b> THEMES</span>
+        <span><b>3</b> BGM</span>
+        <span><b>4</b> OPENING</span>
+        <span><b>3</b> TYPEFACE</span>
+        <span><b>1</b> HTML</span>
+      </div>
+    </div>
+    <div class="sr-grid" id="srGrid"></div>
+    <p class="sr-foot">모든 테마에 배경음악 · 오프닝 애니메이션 · 사진 · D-Day 달력 · 지도 · 계좌 안내가 그대로 들어 있어요.<br>다 만든 뒤에는 파일 하나(index.html)로 저장해 어디에나 올릴 수 있습니다.</p>
+  </section>
+
+  <div class="editor-wrap" id="editorWrap">
   <nav class="tabs" id="tabs">
     <button class="tab on" type="button" data-view="edit">✏️ 디자인·내용 편집</button>
     <button class="tab" type="button" data-view="preview">📱 청첩장 미리보기</button>
@@ -363,21 +506,18 @@ button{font-family:inherit}
 
       <!-- 01 테마 -->
       <div class="card">
-        <div class="card-h"><span class="n">01</span><h3>디자인 테마</h3><p>3가지 무드</p></div>
-        <div class="theme-grid" id="themeGrid">
-          <button class="theme-card on" type="button" data-theme="cream">
-            <span class="th th-cream"><i class="a"></i><i class="b"></i></span>
-            <b>에디토리얼 크림</b><small>Quiet Luxury</small>
-          </button>
-          <button class="theme-card" type="button" data-theme="mag">
-            <span class="th th-mag"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></span>
-            <b>모던 매거진</b><small>Editorial B&amp;W</small>
-          </button>
-          <button class="theme-card" type="button" data-theme="garden">
-            <span class="th th-garden"><i class="a"></i><i class="b"></i></span>
-            <b>로맨틱 가든</b><small>Warm Floral</small>
-          </button>
+        <div class="card-h"><span class="n">01</span><h3>테마</h3><p>10가지 무드</p></div>
+        <div class="cur-theme">
+          <div class="cur-thumb" id="curThumb"></div>
+          <div class="cur-tx">
+            <b id="curName">에디토리얼 크림</b>
+            <small id="curEn">Editorial Cream</small>
+            <div class="cur-tags" id="curTags"></div>
+          </div>
         </div>
+        <button class="btn ghost small" type="button" id="btnShowroom">← 다른 테마 구경하기</button>
+        <div class="quick-row" id="quickThemes"></div>
+        <p class="hint" style="margin:6px 0 0">테마를 바꾸면 글꼴·색·커버 디자인이 함께 바뀝니다. 아래에서 빠르게 전환해 보세요.</p>
       </div>
 
       <!-- 02 컬러 · 글꼴 -->
@@ -385,8 +525,11 @@ button{font-family:inherit}
         <div class="card-h"><span class="n">02</span><h3>포인트 컬러 · 타이포그래피</h3></div>
         <div class="sw-row" id="swRow"></div>
         <span class="lbl">글꼴 스타일</span>
-        <div class="font-grid" id="fontSeg">
-          <button class="fc on" type="button" data-font="editorial">
+        <div class="font-grid four" id="fontSeg">
+          <button class="fc on" type="button" data-font="auto">
+            <span class="fc-s fc-serif">Aa</span><b>테마 기본</b><small>THEME</small>
+          </button>
+          <button class="fc" type="button" data-font="editorial">
             <span class="fc-s fc-serif">Aa</span><b>에디토리얼 세리프</b><small>HAHM LET</small>
           </button>
           <button class="fc" type="button" data-font="modern">
@@ -544,6 +687,30 @@ button{font-family:inherit}
       </div>
     </section>
   </main>
+  </div><!-- /editor-wrap -->
+</div>
+
+<!-- ================= THEME PEEK ================= -->
+<div class="peek" id="peek">
+  <div class="peek-box">
+    <div class="peek-head">
+      <div>
+        <b id="peekName">에디토리얼 크림</b>
+        <small id="peekEn">Editorial Cream</small>
+      </div>
+      <button class="x2" type="button" id="peekClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="peek-stage">
+      <div class="peek-phone">
+        <div class="peek-scroll" id="peekScroll"><div id="peekHost"></div></div>
+      </div>
+    </div>
+    <div class="peek-bar">
+      <button class="chip" type="button" data-act="intro">✨ 인트로</button>
+      <button class="chip" type="button" data-act="bgm">♪ BGM</button>
+      <button class="peek-go" type="button" id="peekPick">이 테마로 만들기</button>
+    </div>
+  </div>
 </div>
 
 <div class="modal" id="srcModal">
@@ -594,8 +761,45 @@ var INVITE_CSS = `
 
 /* ---- themes : colour + shape only ---- */
 .inv.t-cream{--bg:#FAF8F5;--paper:#FFFFFF;--ink:#211C18;--muted:#8C8279;--line:rgba(33,28,24,.10);--r:4px;--name:28px}
-.inv.t-mag{--bg:#FFFFFF;--paper:#FFFFFF;--ink:#0D0D0D;--muted:#6E6A66;--line:#0D0D0D;--r:0px;--name:35px;--name-lh:1.02;--body-lh:1.9}
+.inv.t-mag{--bg:#FFFFFF;--paper:#FFFFFF;--ink:#0D0D0D;--muted:#6E6A66;--line:#0D0D0D;--r:0px;--name:35px;--name-lh:1.02;--body-lh:1.9;
+  --disp:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;--disp-w:700;--disp-tr:-0.045em;--body-tr:-0.018em}
 .inv.t-garden{--bg:#FBF4EC;--paper:#FFFDFA;--ink:#3B3230;--muted:#9A8A82;--line:rgba(59,50,48,.10);--r:22px;--name:23px;--name-lh:1.35}
+
+/* 04 클래식 네이비 */
+.inv.t-navy{--bg:#F4F2ED;--paper:#FFFDF8;--ink:#1B2436;--muted:#78818F;--line:rgba(27,36,54,.14);--r:1px;
+  --name:26px;--name-lh:1.28;
+  --disp:'Hahmlet','Nanum Myeongjo','AppleMyungjo','Noto Serif KR',Georgia,serif;
+  --disp-w:400;--disp-tr:.14em;--body-lh:2.0;--body-tr:.01em}
+/* 05 퓨어 미니멀 */
+.inv.t-minimal{--bg:#FCFCFB;--paper:#FFFFFF;--ink:#17181A;--muted:#9A9C9F;--line:rgba(23,24,26,.13);--r:0;
+  --name:26px;--name-lh:1.4;
+  --disp:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --disp-w:300;--disp-tr:.24em;--body-lh:2.1;--body-tr:.01em}
+/* 06 보태니컬 올리브 */
+.inv.t-olive{--bg:#F3F0E6;--paper:#FBF9F2;--ink:#2E3327;--muted:#8B9179;--line:rgba(46,51,39,.16);--r:14px;
+  --name:24px;--name-lh:1.36;
+  --disp:'Hahmlet','Nanum Myeongjo','Noto Serif KR',Georgia,serif;
+  --disp-w:400;--disp-tr:.05em;--body-lh:2.06;--body-tr:.004em}
+/* 07 빈티지 필름 */
+.inv.t-film{--bg:#F2E8D6;--paper:#FBF3E4;--ink:#3A2F24;--muted:#8D7A63;--line:rgba(58,47,36,.22);--r:2px;
+  --name:25px;--name-lh:1.34;
+  --disp:'Hahmlet','Nanum Myeongjo','Noto Serif KR',Georgia,serif;
+  --disp-w:400;--disp-tr:.03em;--body-lh:2.0;--body-tr:.004em}
+/* 08 라벤더 드림 */
+.inv.t-lavender{--bg:#F7F4FC;--paper:#FFFFFF;--ink:#3B3450;--muted:#938BA8;--line:rgba(59,52,80,.13);--r:18px;
+  --name:25px;--name-lh:1.34;
+  --disp:'Hahmlet','Nanum Myeongjo','Noto Serif KR',Georgia,serif;
+  --disp-w:400;--disp-tr:.07em;--body-lh:2.06;--body-tr:.004em}
+/* 09 샴페인 골드 */
+.inv.t-champagne{--bg:#141311;--paper:#1C1A17;--ink:#F2EADC;--muted:#A2988A;--line:rgba(201,169,106,.26);--r:0;
+  --name:25px;--name-lh:1.32;
+  --disp:'Hahmlet','Nanum Myeongjo','Noto Serif KR',Georgia,serif;
+  --disp-w:400;--disp-tr:.13em;--body-lh:2.05;--body-tr:.01em}
+/* 10 모던 한옥 */
+.inv.t-hanok{--bg:#F4EFE2;--paper:#FBF7EA;--ink:#2A2724;--muted:#8A8175;--line:rgba(42,39,36,.19);--r:0;
+  --name:25px;--name-lh:1.36;
+  --disp:'Hahmlet','Nanum Myeongjo','Noto Serif KR',Georgia,serif;
+  --disp-w:400;--disp-tr:.17em;--body-lh:2.1;--body-tr:.006em}
 
 /* ---- typography styles ---- */
 .inv.font-editorial{
@@ -704,13 +908,272 @@ var INVITE_CSS = `
 .g-meta em{display:block;font-style:normal;color:var(--muted);font-size:10.8px;margin-top:4px;letter-spacing:.03em}
 .h-gar .dday{background:var(--acc-06);border-color:transparent;color:var(--acc);margin-top:20px}
 
+/* =========================================================
+   NEW THEMES : hero + section variants
+   ========================================================= */
+/* ---------- 04 CLASSIC NAVY ---------- */
+.nv-band{background:#1B2436;color:#F3EEE2;text-align:center;padding:22px 20px 24px;position:relative}
+.nv-band:after{content:"";position:absolute;left:18px;right:18px;bottom:9px;height:1px;background:rgba(201,169,106,.42)}
+.nv-top{display:block;font-family:var(--latin);font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:rgba(243,238,226,.7)}
+.nv-crest{width:72px;height:72px;margin:14px auto 12px;border:1px solid rgba(201,169,106,.5);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;position:relative;
+  font-family:var(--latin);font-size:19px;letter-spacing:.1em;color:#D9BC85}
+.nv-crest:after{content:"";position:absolute;inset:5px;border:1px solid rgba(201,169,106,.26);border-radius:50%}
+.nv-crest b{font-weight:400}
+.nv-year{display:block;font-family:var(--latin);font-size:8px;letter-spacing:.42em;color:rgba(243,238,226,.58)}
+.nv-body{padding:26px 22px 34px;text-align:center}
+.nv-photo{width:100%;max-width:222px;margin:0 auto;aspect-ratio:4/5;padding:5px;border:1px solid rgba(201,169,106,.5);background:#FFFDF8}
+.nv-photo .inner{width:100%;height:100%;overflow:hidden;background:#E8E2D6}
+.nv-photo .inner img,.nv-photo .inner svg{width:100%;height:100%;object-fit:cover;display:block}
+.nv-names{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--disp);font-size:var(--name);font-weight:var(--disp-w);letter-spacing:var(--disp-tr);line-height:1.26;color:var(--ink)}
+.nv-names em{font-family:var(--latin);font-style:italic;font-size:15px;color:#B08A4A;font-weight:400}
+.nv-en{margin-top:9px;font-family:var(--latin);font-size:8px;letter-spacing:.46em;text-transform:uppercase;color:var(--muted)}
+.nv-rule{margin:18px auto 15px;width:52px;display:flex;flex-direction:column;gap:3px}
+.nv-rule i{display:block;height:1px;background:#C9A96A;opacity:.55}
+.nv-rule i:first-child{opacity:.9;background:#B08A4A}
+.nv-meta{font-size:12.2px;line-height:2.0;color:var(--ink);letter-spacing:.02em}
+.nv-meta em{display:block;font-style:normal;font-size:10.6px;color:var(--muted);margin-top:3px;letter-spacing:.08em}
+.h-nv .dday{margin-top:20px;border-radius:0;border-color:#C9A96A;color:#8C6E3C;background:rgba(201,169,106,.08)}
+.t-navy .sec{padding:40px 24px;text-align:center}
+.t-navy .sec+.sec{border-top:1px solid var(--line)}
+.t-navy .sec-h{margin-bottom:22px}
+.t-navy .kicker{font-size:8px;letter-spacing:.44em;color:#A9854A;margin-bottom:9px}
+.t-navy .sec-title{font-size:17px}
+.t-navy .sec-h:after{content:"";display:block;width:32px;height:1px;background:rgba(176,138,74,.55);margin:12px auto 0}
+.t-navy .prow{justify-content:center}
+.t-navy .gal-grid{gap:5px}
+.t-navy .gal{border-radius:0}
+.t-navy .cal{border-color:rgba(176,138,74,.4);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(176,138,74,.2)}
+.t-navy .loc{border-color:rgba(176,138,74,.35)}
+.t-navy .acc{border-color:rgba(176,138,74,.3)}
+.t-navy .map-btns a{border-radius:0;background:rgba(176,138,74,.07);border-color:rgba(176,138,74,.28);color:#7C5F32}
+.t-navy .closing{background:#1B2436;color:#F3EEE2}
+.t-navy .cl-names{color:#F3EEE2}
+.t-navy .cl-script,.t-navy .cl-mark{color:#C9A96A}
+.t-navy .cl-note{color:rgba(243,238,226,.6)}
+
+/* ---------- 05 PURE MINIMAL ---------- */
+.h-mn{padding:26px 26px 34px;background:#FCFCFB}
+.mn-top{display:flex;justify-content:space-between;padding-right:58px;
+  font-family:'Barlow Condensed',sans-serif;font-size:8px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.mn-body{padding-top:32px}
+.mn-date{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.42em;color:var(--ink);margin-bottom:18px}
+.mn-names{font-family:var(--disp);font-weight:var(--disp-w);font-size:26px;letter-spacing:.24em;
+  line-height:1.7;color:var(--ink)}
+.mn-names span{display:block}
+.mn-names i{display:block;width:100%;height:1px;background:var(--line);margin:9px 0}
+.mn-en{margin-top:14px;font-family:'Barlow Condensed',sans-serif;font-size:8.5px;letter-spacing:.44em;color:var(--muted);text-transform:uppercase}
+.mn-photo{margin-top:28px;aspect-ratio:4/5;background:#F0F0EE;overflow:hidden}
+.mn-photo img,.mn-photo svg{width:100%;height:100%;object-fit:cover;display:block}
+.mn-foot{margin-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:9.5px;letter-spacing:.08em;
+  color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.h-mn .dday{margin-top:20px;border:0;background:transparent;padding:0;color:var(--ink);
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:.28em;font-size:10px}
+.h-mn .dday .dl{opacity:.5}
+.t-minimal .sec{padding:44px 26px;text-align:left;border-top:1px solid var(--line)}
+.t-minimal .sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.t-minimal .sec-no{display:block;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.t-minimal .kicker{font-family:'Barlow Condensed',sans-serif;font-size:8px;letter-spacing:.36em;color:var(--muted);margin-bottom:6px}
+.t-minimal .sec-title{font-size:15px;font-weight:400;letter-spacing:.13em}
+.t-minimal .prow{justify-content:flex-start}
+.t-minimal .contacts{justify-content:flex-start}
+.t-minimal .cbtn{border-radius:0;padding:8px 12px;font-size:10.5px}
+.t-minimal .cal{border:0;padding:0}
+.t-minimal .cal-top{border-bottom:1px solid var(--line);padding-bottom:10px}
+.t-minimal .gal-grid{gap:3px}
+.t-minimal .gal{border-radius:0}
+.t-minimal .loc{border:0}
+.t-minimal .map-btns a{border-radius:0}
+.t-minimal .acc{border-radius:0;border:0;border-bottom:1px solid var(--line);margin-bottom:0}
+.t-minimal .closing{text-align:left}
+
+/* ---------- 06 BOTANICAL OLIVE ---------- */
+.h-ol{padding:30px 22px 32px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#F8F5EC,#F3F0E6)}
+.ol-hand{position:relative;z-index:1;font-family:var(--script);font-size:24px;color:#6E7A57;line-height:1;margin-bottom:9px}
+.ol-names{position:relative;z-index:1;font-family:var(--disp);font-size:var(--name);letter-spacing:var(--disp-tr);line-height:1.32;color:var(--ink)}
+.ol-names span{color:#6E7A57;font-size:13px;margin:0 6px;vertical-align:2px}
+.ol-en{margin-top:8px;font-family:var(--latin);font-size:8px;letter-spacing:.4em;color:var(--muted);text-transform:uppercase}
+.ol-photo{position:relative;z-index:1;width:214px;height:214px;margin:24px auto 0}
+.ol-photo .inner{position:absolute;inset:15px;border-radius:50%;overflow:hidden;background:#E7E4D4}
+.ol-photo .inner img,.ol-photo .inner svg{width:100%;height:100%;object-fit:cover;display:block}
+.ol-wreath{position:absolute;inset:-30px;pointer-events:none}
+.ol-wreath svg{width:100%;height:100%;display:block}
+.ol-tag{position:relative;z-index:1;display:inline-flex;flex-direction:column;gap:1px;margin-top:34px;
+  padding:9px 17px;background:#ECE3CB;border:1px dashed rgba(110,122,87,.45);border-radius:4px}
+.ol-tag b{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:600;letter-spacing:.16em;color:#4A5340;line-height:1.1}
+.ol-tag span{font-family:'Barlow Condensed',sans-serif;font-size:8px;letter-spacing:.2em;color:#6E7A57}
+.ol-meta{position:relative;z-index:1;margin-top:12px;font-size:11.4px;color:var(--muted);letter-spacing:.02em}
+.h-ol .dday{margin-top:16px;background:rgba(110,122,87,.11);border-color:transparent;color:#57613F;position:relative;z-index:1}
+.t-olive .sec{padding:34px 22px;text-align:center}
+.t-olive .kicker{font-family:var(--script);font-size:16px;letter-spacing:0;text-transform:none;color:#6E7A57;margin-bottom:2px}
+.t-olive .sec-title{font-size:17px}
+.t-olive .sec-h:after{content:"";display:block;width:44px;height:8px;margin:12px auto 0;
+  background:radial-gradient(circle at 50% 50%,rgba(110,122,87,.55) 1.4px,transparent 1.9px) 0 0/11px 7px repeat-x}
+.t-olive .prow{justify-content:center}
+.t-olive .gal{border-radius:14px}
+.t-olive .gal-grid{gap:7px}
+.t-olive .cal{border:0;border-radius:16px;background:#FBF9F2;box-shadow:0 10px 26px rgba(80,88,60,.1)}
+.t-olive .loc{border:0;border-radius:16px;box-shadow:0 10px 26px rgba(80,88,60,.1)}
+.t-olive .acc{border:0;border-radius:12px;background:#FBF9F2;margin-bottom:7px}
+.t-olive .map-btns a{border-radius:999px;background:rgba(110,122,87,.11);border-color:transparent;color:#57613F}
+.t-olive .closing{background:#EDEADD}
+
+/* ---------- 07 VINTAGE FILM ---------- */
+.h-fl{padding:0 0 28px;background:#F2E8D6;position:relative;overflow:hidden}
+.h-fl:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background-image:radial-gradient(rgba(90,66,40,.9) .55px,transparent .75px);background-size:3.5px 3.5px;mix-blend-mode:multiply}
+.fl-strip{height:19px;background:#3A2F24;display:flex;align-items:center;gap:7px;padding:0 5px;overflow:hidden}
+.fl-strip i{display:block;width:8px;height:9px;border-radius:1.5px;background:#F2E8D6;opacity:.85;flex:0 0 auto}
+.fl-body{padding:16px 22px 0;position:relative;z-index:1}
+.fl-kicker{display:flex;justify-content:space-between;gap:8px;padding-right:58px;
+  font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:#8D7A63}
+.fl-names{margin-top:15px;font-family:var(--disp);font-size:var(--name);line-height:1.32;letter-spacing:var(--disp-tr);color:var(--ink)}
+.fl-names em{font-family:var(--script);font-style:normal;font-size:28px;color:#A9713F;margin:0 3px;vertical-align:-2px}
+.fl-photo{margin-top:15px;background:#FFFBF1;padding:9px 9px 28px;box-shadow:0 8px 22px rgba(80,58,32,.18);
+  transform:rotate(-1.4deg);position:relative;z-index:1}
+.fl-photo .inner{aspect-ratio:4/3;overflow:hidden;background:#DCCFB6}
+.fl-photo .inner img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.32) contrast(1.06) saturate(.92)}
+.fl-photo .inner svg{width:100%;height:100%;display:block;filter:sepia(.3) contrast(1.05)}
+.fl-cap{position:absolute;left:10px;right:10px;bottom:7px;font-family:'JetBrains Mono',monospace;font-size:8px;
+  letter-spacing:.16em;color:#8D7A63;text-align:center}
+.fl-stamp{display:inline-block;margin-top:16px;padding:6px 11px 7px;border:1.5px solid rgba(169,113,63,.6);
+  color:#A9713F;font-family:'JetBrains Mono',monospace;font-size:8px;line-height:1.6;letter-spacing:.24em;
+  transform:rotate(-2deg);border-radius:2px;position:relative;z-index:1}
+.fl-meta{margin-top:13px;font-size:11.6px;line-height:1.95;color:var(--ink);position:relative;z-index:1}
+.fl-meta em{display:block;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--muted);margin-top:4px}
+.h-fl .dday{margin-top:15px;border-radius:2px;border:1px dashed rgba(169,113,63,.55);color:#8A5A32;
+  background:rgba(255,251,241,.65);font-family:'JetBrains Mono',monospace;font-size:10px;position:relative;z-index:1}
+.t-film .sec{padding:32px 22px;border-top:1px dashed rgba(58,47,36,.3)}
+.t-film .kicker{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.2em;color:#A9713F}
+.t-film .sec-title{font-size:18px}
+.t-film .sec-h:after{content:"";display:block;width:100%;height:1px;margin:12px 0 0;
+  background:repeating-linear-gradient(90deg,rgba(58,47,36,.35) 0 4px,transparent 4px 8px)}
+.t-film .cal{border:1px dashed rgba(58,47,36,.35);border-radius:2px;background:rgba(255,251,241,.62)}
+.t-film .gal{border-radius:0;box-shadow:0 3px 10px rgba(80,58,32,.16)}
+.t-film .gal img{filter:sepia(.28) contrast(1.05)}
+.t-film .gal svg{filter:sepia(.42) saturate(.85) contrast(1.02)}
+.t-film .loc{border:1px dashed rgba(58,47,36,.35);border-radius:2px}
+.t-film .map-btns a{border-radius:2px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.04em}
+.t-film .acc{border-radius:2px;border-style:dashed}
+.t-film .acc-btn{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.02em}
+.t-film .cbtn{border-radius:2px;border-style:dashed}
+
+/* ---------- 08 LAVENDER DREAM ---------- */
+.h-lv{padding:32px 22px 28px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(120% 68% at 50% 0%,#EDE6FA 0%,#F7F4FC 62%)}
+.lv-kicker{font-family:'Hahmlet',serif;font-size:10px;letter-spacing:.36em;color:#8C7FB8}
+.lv-names{margin-top:14px;font-family:var(--disp);font-size:var(--name);letter-spacing:var(--disp-tr);line-height:1.34;color:var(--ink)}
+.lv-heart{color:#9C8FC4;font-size:12px;margin:0 5px;vertical-align:2px}
+.lv-en{margin-top:8px;font-family:var(--latin);font-size:8px;letter-spacing:.4em;color:var(--muted);text-transform:uppercase}
+.lv-photo{width:216px;margin:22px auto 0;aspect-ratio:4/5;border-radius:110px 110px 20px 20px;overflow:hidden;
+  background:#E7E1F3;box-shadow:0 16px 38px rgba(140,127,184,.2)}
+.lv-photo img,.lv-photo svg{width:100%;height:100%;object-fit:cover;display:block}
+.lv-meta{margin-top:19px;font-size:11.8px;line-height:2.0;color:var(--ink)}
+.lv-meta em{display:block;font-style:normal;color:var(--muted);font-size:10.6px;margin-top:3px;letter-spacing:.03em}
+.lv-wave{margin-top:18px;height:12px;overflow:hidden}
+.lv-wave svg{width:100%;height:100%;display:block}
+.h-lv .dday{margin-top:13px;background:#fff;border-color:rgba(156,143,196,.4);color:#7B6EA8;box-shadow:0 6px 16px rgba(140,127,184,.16)}
+.t-lavender .sec{padding:36px 22px;text-align:center}
+.t-lavender .kicker{font-size:8px;letter-spacing:.4em;color:#9C8FC4}
+.t-lavender .sec-h:after{content:"";display:block;width:26px;height:1px;margin:12px auto 0;background:rgba(156,143,196,.5)}
+.t-lavender .prow{justify-content:center}
+.t-lavender .cal{border:0;border-radius:22px;box-shadow:0 14px 34px rgba(140,127,184,.14);background:#fff}
+.t-lavender .gal{border-radius:16px}
+.t-lavender .loc{border:0;border-radius:22px;box-shadow:0 14px 34px rgba(140,127,184,.14)}
+.t-lavender .acc{border:0;border-radius:14px;box-shadow:0 8px 20px rgba(140,127,184,.12)}
+.t-lavender .map-btns a{border-radius:999px;background:rgba(156,143,196,.11);border-color:transparent;color:#7B6EA8}
+.t-lavender .closing{background:linear-gradient(180deg,#F7F4FC,#EDE7F8)}
+
+/* ---------- 09 CHAMPAGNE GOLD ---------- */
+.h-ch{padding:18px 15px 32px;background:#141311}
+.ch-frame{margin:0 auto;padding:25px 17px 28px;border:1px solid rgba(201,169,106,.34);position:relative;text-align:center;background:rgba(28,26,23,.5)}
+.ch-frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,169,106,.15);pointer-events:none}
+.ch-top{font-family:'Barlow Condensed',sans-serif;font-size:8px;letter-spacing:.46em;color:#C9A96A;text-transform:uppercase}
+.ch-photo{width:164px;margin:18px auto 0;aspect-ratio:3/4;overflow:hidden;background:#2A2622;border:1px solid rgba(201,169,106,.42)}
+.ch-photo img,.ch-photo svg{width:100%;height:100%;object-fit:cover;display:block}
+.ch-names{margin-top:19px;font-family:var(--disp);font-size:var(--name);letter-spacing:var(--disp-tr);line-height:1.32;
+  background:linear-gradient(100deg,#B98F4E,#F3E2BC 40%,#C9A96A 68%,#EBD6A9);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ch-names em{font-family:var(--latin);font-style:italic;font-size:14px;margin:0 7px;-webkit-text-fill-color:#C9A96A;color:#C9A96A}
+.ch-en{margin-top:9px;font-family:var(--latin);font-size:8px;letter-spacing:.46em;color:#9C8F79;text-transform:uppercase}
+.ch-orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px auto 14px;color:#C9A96A;font-size:8px}
+.ch-orn i{display:block;width:32px;height:1px;background:linear-gradient(90deg,transparent,#C9A96A)}
+.ch-orn i:last-child{background:linear-gradient(90deg,#C9A96A,transparent)}
+.ch-meta{font-size:11.8px;line-height:2.0;color:#E4DACB}
+.ch-meta em{display:block;font-style:normal;font-size:10.4px;color:#9C8F79;margin-top:3px;letter-spacing:.06em}
+.h-ch .dday{margin-top:18px;border-radius:0;border-color:rgba(201,169,106,.45);color:#DCC190;background:rgba(201,169,106,.07)}
+.t-champagne .sec{padding:40px 24px;text-align:center;border-top:1px solid var(--line)}
+.t-champagne .kicker{color:#C9A96A;letter-spacing:.44em}
+.t-champagne .sec-title{font-size:17px;letter-spacing:.1em}
+.t-champagne .sec-h:after{content:"";display:block;width:30px;height:1px;margin:12px auto 0;background:#C9A96A;opacity:.6}
+.t-champagne .prow{justify-content:center}
+.t-champagne .cal{background:#1C1A17;border-color:rgba(201,169,106,.24)}
+.t-champagne .gal{background:#232019}
+.t-champagne .mini-map{filter:grayscale(1) brightness(.6) contrast(1.2)}
+.t-champagne .gal-grid{gap:5px}
+.t-champagne .loc{background:#1C1A17;border-color:rgba(201,169,106,.24)}
+.t-champagne .acc{background:#1C1A17;border-color:rgba(201,169,106,.24)}
+.t-champagne .map-btns a{background:rgba(201,169,106,.08);border-color:rgba(201,169,106,.3);color:#E0C48C;border-radius:0}
+.t-champagne .cbtn{background:transparent;border-color:rgba(201,169,106,.3)}
+.t-champagne .day.sun{color:#D98C79}
+.t-champagne .day.sat{color:#8FA3C4}
+.t-champagne .closing{background:#0F0E0C}
+.t-champagne .bgm-btn{background:rgba(28,26,23,.74);color:#E7D9BE;border-color:rgba(201,169,106,.42);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.05),0 6px 20px rgba(0,0,0,.5)}
+.t-champagne .bgm-btn.on{background:#C9A96A;color:#141311;border-color:#C9A96A}
+.t-champagne .cl-mark{color:#C9A96A}
+.t-champagne .cl-note{color:#9C8F79}
+
+/* ---------- 10 MODERN HANOK ---------- */
+.h-hk{padding:0 0 32px;background:#F4EFE2;position:relative;text-align:center;overflow:hidden}
+.hk-lattice{height:62px;border-bottom:1px solid rgba(42,39,36,.3);
+  background:
+    repeating-linear-gradient(90deg,rgba(42,39,36,.26) 0 1px,transparent 1px 21px),
+    repeating-linear-gradient(0deg,rgba(42,39,36,.26) 0 1px,transparent 1px 21px),
+    #EFE8D8;
+  box-shadow:inset 0 0 0 9px #E4DAC3}
+.hk-body{padding:22px 22px 0;position:relative}
+.hk-vert{position:absolute;right:9px;top:4px;writing-mode:vertical-rl;font-family:'Hahmlet',serif;
+  font-size:10.5px;letter-spacing:.34em;color:rgba(42,39,36,.4)}
+.hk-names{font-family:var(--disp);font-size:var(--name);letter-spacing:var(--disp-tr);line-height:1.42;color:var(--ink)}
+.hk-names span{color:#8C4A3C;font-size:12px;margin:0 7px;vertical-align:2px}
+.hk-en{margin-top:9px;font-family:'Barlow Condensed',sans-serif;font-size:8px;letter-spacing:.4em;color:var(--muted)}
+.hk-photo{width:200px;margin:20px auto 0;aspect-ratio:3/4;overflow:hidden;background:#E7DFCC;
+  border:6px solid #FBF7EA;box-shadow:0 1px 0 rgba(42,39,36,.22)}
+.hk-photo img,.hk-photo svg{width:100%;height:100%;object-fit:cover;display:block}
+.hk-seal{width:36px;height:36px;margin:15px auto 0;background:#8C4A3C;color:#F7EFE0;
+  font-family:'Black Han Sans',sans-serif;font-size:18px;display:flex;align-items:center;justify-content:center;
+  border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.13)}
+.hk-meta{margin-top:13px;font-size:11.6px;line-height:2.0;color:var(--ink)}
+.hk-meta em{display:block;font-style:normal;color:var(--muted);font-size:10.4px;letter-spacing:.07em;margin-top:4px}
+.h-hk .dday{margin-top:15px;border-radius:0;background:rgba(140,74,60,.07);border-color:rgba(140,74,60,.3);color:#8C4A3C}
+.t-hanok .sec{padding:40px 24px;text-align:center;border-top:1px solid rgba(42,39,36,.22)}
+.t-hanok .kicker{letter-spacing:.34em;color:#8C4A3C;font-size:8px;margin-bottom:8px}
+.t-hanok .sec-title{font-size:17px;letter-spacing:.14em}
+.t-hanok .sec-h:after{content:"";display:block;width:56px;height:3px;margin:13px auto 0;
+  border-top:2px solid rgba(42,39,36,.5);border-bottom:1px solid rgba(42,39,36,.22)}
+.t-hanok .prow{justify-content:center}
+.t-hanok .cal{border-color:rgba(42,39,36,.26);background:#FBF7EA}
+.t-hanok .gal{border-radius:0}
+.t-hanok .gal-grid{gap:4px}
+.t-hanok .loc{border-color:rgba(42,39,36,.26)}
+.t-hanok .acc{border-color:rgba(42,39,36,.22);background:#FBF7EA}
+.t-hanok .map-btns a{border-radius:0;background:#F0E9D8;border-color:rgba(42,39,36,.2)}
+.t-hanok .cbtn{border-radius:0}
+.t-hanok .closing{background:#F0E9D8}
+
 /* ---- entrance animation ---- */
 @keyframes invUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes invFade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 .hero .h-top,.hero .mg-tick{animation:invUp .8s ease both}
-.hero .h-names,.hero .mg-names,.hero .g-names{animation:invUp .9s .08s ease both}
-.hero .h-photo .inner,.hero .mg-photo,.hero .g-photo{animation:invFade 1.2s ease both}
-.hero .g-script,.hero .h-en,.hero .g-en{animation:invUp .9s .16s ease both}
+.hero .h-names,.hero .mg-names,.hero .g-names,.hero .nv-names,.hero .mn-names,
+.hero .ol-names,.hero .fl-names,.hero .lv-names,.hero .ch-names,.hero .hk-names{animation:invUp .9s .08s ease both}
+.hero .h-photo .inner,.hero .mg-photo,.hero .g-photo,.hero .nv-photo .inner,
+.hero .mn-photo,.hero .ol-photo .inner,.hero .lv-photo,.hero .ch-photo,.hero .hk-photo{animation:invFade 1.2s ease both}
+.hero .g-script,.hero .h-en,.hero .g-en,.hero .nv-en,.hero .mn-en,.hero .ol-en,
+.hero .lv-en,.hero .ch-en,.hero .hk-en,.hero .ol-hand,.hero .lv-kicker,.hero .ch-top{animation:invUp .9s .16s ease both}
 
 /* ---- sections ---- */
 .sec{padding:42px 24px;position:relative}
@@ -781,6 +1244,7 @@ var INVITE_CSS = `
 .t-mag .gal-grid{gap:0}
 .t-mag .gal{border-radius:0;background:#EDEBE7}
 .t-mag .gal img{filter:grayscale(1) contrast(1.05)}
+.t-mag .gal svg{filter:grayscale(1) contrast(1.06)}
 .t-garden .gal-grid{gap:7px}
 .t-garden .gal{border-radius:16px}
 
@@ -944,15 +1408,63 @@ var DEFAULTS = {
   address:'서울특별시 성동구 성수이로 118',
   groomBank:'신한은행', groomAccount:'110-123-456789', groomHolder:'김도윤',
   brideBank:'우리은행', brideAccount:'1002-123-456789', brideHolder:'박하린',
-  theme:'cream', accent:'', font:'editorial',
+  theme:'cream', accent:'', font:'auto',
   bgm:'piano', bgmOn:true, intro:'text',
   cover:'', gallery:[],
   sections:{dday:true, calendar:true, gallery:true, map:true, account:true}
 };
 
-var ACCENT_DEFAULT = {cream:'#A98B62', mag:'#D9482B', garden:'#BF8A84'};
-var PALETTE = ['#A98B62','#BF8A84','#D9482B','#2B4CE0','#7E8F76','#1C1A18','#C9A227'];
-var FONTS = ['editorial','modern','script'];
+/* =========================================================
+   2-B. THEME CATALOG (10 moods)
+   ========================================================= */
+var THEMES = [
+  {id:'cream', ko:'에디토리얼 크림', en:'Editorial Cream', accent:'#A98B62', bg:'#FAF8F5', ink:'#211C18',
+   tags:['아이보리','세리프','아치 포토'], venue:'성수 아틀리에 가든 · 하우스 웨딩',
+   blurb:'여백과 아치 프레임으로 정돈한, 가장 차분한 기본'},
+  {id:'mag', ko:'모던 매거진', en:'Modern Magazine', accent:'#D9482B', bg:'#FFFFFF', ink:'#0D0D0D',
+   tags:['블랙&화이트','헤드라인','갤러리'], venue:'리움 아트홀 · 갤러리 예식',
+   blurb:'신문 활자처럼 큼직한 이름과 흑백 사진의 에디토리얼'},
+  {id:'garden', ko:'로맨틱 가든', en:'Romantic Garden', accent:'#BF8A84', bg:'#FBF4EC', ink:'#3B3230',
+   tags:['블러쉬 핑크','손글씨','꽃'], venue:'더채플 앳 웨스트 · 야외 가든',
+   blurb:'꽃잎과 손글씨로 감싼 부드러운 초대장'},
+  {id:'navy', ko:'클래식 네이비', en:'Classic Navy', accent:'#B08A4A', bg:'#F4F2ED', ink:'#1B2436',
+   tags:['호텔 예식','네이비·골드','격식'], venue:'그랜드 하얏트 서울 · 그랜드볼룸',
+   blurb:'모노그램과 금빛 테두리의 정통 호텔 청첩장'},
+  {id:'minimal', ko:'퓨어 미니멀', en:'Pure Minimal', accent:'#8A8F94', bg:'#FCFCFB', ink:'#17181A',
+   tags:['스튜디오 화이트','얇은 산세리프','여백'], venue:'스튜디오 오브 라이트 · 스튜디오 촬영',
+   blurb:'큰 여백과 가는 활자만 남긴 스튜디오 무드'},
+  {id:'olive', ko:'보태니컬 올리브', en:'Botanical Olive', accent:'#6E7A57', bg:'#F3F0E6', ink:'#2E3327',
+   tags:['올리브 그린','보태니컬','하우스 웨딩'], venue:'북촌 하우스 가든 · 마당 예식',
+   blurb:'잎사귀 선화와 크라프트 톤의 자연스러운 초대'},
+  {id:'film', ko:'빈티지 필름', en:'Vintage Film', accent:'#A9713F', bg:'#F2E8D6', ink:'#3A2F24',
+   tags:['세피아','필름 프레임','레트로'], venue:'을지로 스튜디오 필름 · 파티 예식',
+   blurb:'필름 스트립과 스탬프로 남긴 오래된 사진 한 장'},
+  {id:'lavender', ko:'라벤더 드림', en:'Lavender Dream', accent:'#9C8FC4', bg:'#F7F4FC', ink:'#3B3450',
+   tags:['파스텔 라일락','라운드','몽환'], venue:'가든 오브 라이트 · 리조트 가든',
+   blurb:'연보라 그라데이션과 둥근 카드의 몽환적인 초대'},
+  {id:'champagne', ko:'샴페인 골드', en:'Champagne Gold', accent:'#C9A96A', bg:'#141311', ink:'#F2EADC',
+   tags:['블랙·골드','럭셔리','아틀리에'], venue:'시그니엘 서울 · 아틀리에',
+   blurb:'검정 위에 샴페인 금빛을 얹은 럭셔리 무드'},
+  {id:'hanok', ko:'모던 한옥', en:'Modern Hanok', accent:'#8C4A3C', bg:'#F4EFE2', ink:'#2A2724',
+   tags:['한지','먹색','단아'], venue:'북촌 한옥마을 · 전통 혼례',
+   blurb:'창호지 결와 낙관 도장으로 담은 단아한 한옥'}
+];
+
+function THEME(id){
+  for(var i=0;i<THEMES.length;i++){ if(THEMES[i].id===id) return THEMES[i]; }
+  return THEMES[0];
+}
+function themeIndex(id){
+  for(var i=0;i<THEMES.length;i++){ if(THEMES[i].id===id) return i; }
+  return 0;
+}
+
+var ACCENT_DEFAULT = {};
+THEMES.forEach(function(t){ ACCENT_DEFAULT[t.id]=t.accent; });
+
+var PALETTE = ['#A98B62','#BF8A84','#D9482B','#2B4CE0','#7E8F76','#1C1A18','#C9A227',
+  '#B08A4A','#6E7A57','#9C8FC4','#A9713F','#8C4A3C'];
+var FONTS = ['auto','editorial','modern','script'];
 var INTROS = ['none','text','petal','both'];
 var BGMS = ['piano','waltz','harp'];
 
@@ -963,12 +1475,10 @@ var FIELDS = ['groom','bride','groomEn','brideEn','groomParents','brideParents',
 function normFont(f){
   if(f==='serif') return 'editorial';
   if(f==='sans') return 'modern';
-  return FONTS.indexOf(f)>=0?f:'editorial';
+  return FONTS.indexOf(f)>=0?f:'auto';
 }
 function defaultFont(theme){
-  if(theme==='mag') return 'modern';
-  if(theme==='garden') return 'script';
-  return 'editorial';
+  return 'auto';
 }
 
 /* =========================================================
@@ -1094,6 +1604,174 @@ function artFlower(acc){
   '<ellipse cx="150" cy="278" rx="44" ry="7" fill="#D9BFA8" opacity=".38"/>'+
   '</svg>';
 }
+function artCrest(acc){
+  var id=uid();
+  return '<svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".5" y2="1">'+
+  '<stop offset="0" stop-color="#F8F5EE"/><stop offset="1" stop-color="#E4DFD1"/></linearGradient></defs>'+
+  '<rect width="300" height="375" fill="url(#'+id+')"/>'+
+  '<path d="M56 375 V154 A94 94 0 0 1 244 154 V375 Z" fill="#FFFDF8"/>'+
+  '<path d="M56 375 V154 A94 94 0 0 1 244 154 V375" fill="none" stroke="#C9A96A" stroke-width="1.6" opacity=".75"/>'+
+  '<path d="M70 375 V156 A80 80 0 0 1 230 156 V375" fill="none" stroke="#C9A96A" stroke-width=".7" opacity=".45"/>'+
+  '<path d="M150 44 V96" stroke="#C9A96A" stroke-width=".8" opacity=".5"/>'+
+  '<circle cx="150" cy="118" r="21" fill="none" stroke="#B08A4A" stroke-width="1.1" opacity=".8"/>'+
+  '<circle cx="150" cy="118" r="3" fill="#B08A4A" opacity=".7"/>'+
+  '<path d="M92 214 V375 M208 214 V375" stroke="#E1DAC9" stroke-width="5"/>'+
+  '<path d="M92 214 V375 M208 214 V375" stroke="#CBBFA6" stroke-width="1" opacity=".7"/>'+
+  '<path d="M104 214 h92" stroke="#C9A96A" stroke-width=".8" opacity=".45"/>'+
+  '<path d="M0 306 H300" stroke="#D8D0BE" stroke-width="1" opacity=".7"/>'+
+  '<path d="M0 314 H300" stroke="#D8D0BE" stroke-width=".6" opacity=".4"/>'+
+  '<rect y="316" width="300" height="59" fill="#F1ECDE" opacity=".5"/>'+
+  '</svg>';
+}
+function artStudio(acc){
+  var id=uid();
+  return '<svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".3" y2="1">'+
+  '<stop offset="0" stop-color="#FDFDFC"/><stop offset="1" stop-color="#F1F1EF"/></linearGradient></defs>'+
+  '<rect width="300" height="375" fill="url(#'+id+')"/>'+
+  '<circle cx="196" cy="128" r="104" fill="#ECECEA"/>'+
+  '<circle cx="196" cy="128" r="104" fill="none" stroke="#DDDDDA" stroke-width=".8"/>'+
+  '<path d="M64 72 V330" stroke="#C9C9C5" stroke-width=".9"/>'+
+  '<path d="M0 330 H300" stroke="#DADAD7" stroke-width=".9"/>'+
+  '<path d="M0 216 H300" stroke="#E8E8E5" stroke-width=".7"/>'+
+  '<circle cx="238" cy="292" r="26" fill="none" stroke="'+acc+'" stroke-width="1" opacity=".55"/>'+
+  '</svg>';
+}
+function artOlive(acc){
+  var id=uid();
+  return '<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".4" y2="1">'+
+  '<stop offset="0" stop-color="#EAE6D3"/><stop offset="1" stop-color="#C9CBB0"/></linearGradient></defs>'+
+  '<rect width="300" height="300" fill="url(#'+id+')"/>'+
+  '<circle cx="222" cy="72" r="40" fill="#F4EFD8" opacity=".85"/>'+
+  '<path d="M0 236 C60 218 108 242 156 230 C208 217 252 240 300 226 V300 H0 Z" fill="#B4B99B" opacity=".6"/>'+
+  '<path d="M62 300 C84 236 108 190 150 150 C186 116 210 96 236 84" stroke="#6E7A57" stroke-width="1.8" fill="none" opacity=".9"/>'+
+  '<ellipse cx="104" cy="232" rx="21" ry="7.6" transform="rotate(-46 104 232)" fill="#8B9475" opacity=".85"/>'+
+  '<ellipse cx="124" cy="200" rx="19" ry="7" transform="rotate(-38 124 200)" fill="#A2AB8B" opacity=".85"/>'+
+  '<ellipse cx="150" cy="164" rx="17" ry="6.4" transform="rotate(-30 150 164)" fill="#8B9475" opacity=".8"/>'+
+  '<ellipse cx="178" cy="130" rx="15" ry="5.6" transform="rotate(-26 178 130)" fill="#A2AB8B" opacity=".75"/>'+
+  '<ellipse cx="78" cy="252" rx="16" ry="5.8" transform="rotate(38 78 252)" fill="#A2AB8B" opacity=".6"/>'+
+  '<ellipse cx="206" cy="104" rx="13" ry="5" transform="rotate(-18 206 104)" fill="#8B9475" opacity=".6"/>'+
+  '<circle cx="236" cy="84" r="6.5" fill="'+acc+'" opacity=".75"/>'+
+  '<circle cx="236" cy="84" r="2.2" fill="#F7F4E6" opacity=".9"/>'+
+  '</svg>';
+}
+function artGoldTile(acc,n){
+  var id=uid();
+  var g='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'+
+    '<stop offset="0" stop-color="#26221C"/><stop offset="1" stop-color="#141311"/></linearGradient></defs>'+
+    '<rect width="300" height="300" fill="url(#'+id+')"/>';
+  var art='';
+  if(n===1){
+    art='<circle cx="132" cy="150" r="42" fill="none" stroke="#C9A96A" stroke-width="2" opacity=".75"/>'+
+        '<circle cx="172" cy="150" r="42" fill="none" stroke="#8E7442" stroke-width="1.4" opacity=".8"/>';
+  }else if(n===2){
+    art='<path d="M40 250 C96 190 204 190 260 250" fill="none" stroke="#C9A96A" stroke-width="1.2" opacity=".55"/>'+
+        '<path d="M40 268 C96 208 204 208 260 268" fill="none" stroke="#C9A96A" stroke-width=".8" opacity=".3"/>'+
+        '<path d="M120 300 C120 220 150 176 150 120" fill="none" stroke="#C9A96A" stroke-width="1" opacity=".45"/>';
+  }else if(n===3){
+    art='<path d="M150 60 L232 150 L150 240 L68 150 Z" fill="none" stroke="#C9A96A" stroke-width="1" opacity=".45"/>'+
+        '<path d="M150 96 L204 150 L150 204 L96 150 Z" fill="none" stroke="#C9A96A" stroke-width=".7" opacity=".3"/>'+
+        '<circle cx="150" cy="150" r="3" fill="#D9BC85" opacity=".8"/>';
+  }else{
+    art='<path d="M74 300 V96 M150 300 V64 M226 300 V110" stroke="#C9A96A" stroke-width="1" opacity=".4"/>'+
+        '<path d="M60 120 H240" stroke="#C9A96A" stroke-width=".8" opacity=".3"/>'+
+        '<circle cx="150" cy="64" r="4" fill="#D9BC85" opacity=".8"/>';
+  }
+  return '<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+g+art+'</svg>';
+}
+function wreathArt(acc){
+  var s='<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">';
+  s+='<circle cx="150" cy="150" r="136" fill="none" stroke="#93A07A" stroke-width="1.1" opacity=".6"/>';
+  s+='<circle cx="150" cy="150" r="129" fill="none" stroke="#A8B291" stroke-width=".6" opacity=".35"/>';
+  for(var i=0;i<18;i++){
+    var a=(i*20+8)*Math.PI/180;
+    var r=136+(i%2?3:-2);
+    var x=150+Math.cos(a)*r, y=150+Math.sin(a)*r;
+    var rot=(i*20+8)+90+(i%3?10:-12);
+    var rx=(i%4===0?14:11.5), ry=(i%4===0?5.4:4.4);
+    var op=(i%3===0?.9:(i%3===1?.68:.5));
+    s+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+rot.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="#9FAE86" opacity="'+op+'"/>';
+  }
+  for(var j=0;j<6;j++){
+    var b=(j*60+22)*Math.PI/180;
+    var bx=150+Math.cos(b)*148, by=150+Math.sin(b)*148;
+    s+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="2.6" fill="'+acc+'" opacity=".55"/>';
+  }
+  return s+'</svg>';
+}
+function artFilm(acc){
+  var id=uid();
+  return '<svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+
+  '<stop offset="0" stop-color="#E3CFAC"/><stop offset=".55" stop-color="#D3BB96"/><stop offset="1" stop-color="#B99C74"/></linearGradient>'+
+  '<radialGradient id="'+id+'v" cx=".5" cy=".45" r=".78">'+
+  '<stop offset=".55" stop-color="#3A2B18" stop-opacity="0"/><stop offset="1" stop-color="#3A2B18" stop-opacity=".42"/></radialGradient></defs>'+
+  '<rect width="300" height="225" fill="url(#'+id+')"/>'+
+  '<circle cx="214" cy="74" r="30" fill="#F2E3C6" opacity=".8"/>'+
+  '<path d="M0 168 C52 140 96 156 140 170 C186 184 236 158 300 174 V225 H0 Z" fill="#A98A64" opacity=".55"/>'+
+  '<path d="M0 192 C64 172 112 188 160 198 C212 209 252 190 300 200 V225 H0 Z" fill="#8F7350" opacity=".5"/>'+
+  '<path d="M44 130 c10 -18 30 -18 40 0" stroke="#7E6444" stroke-width="1.4" fill="none" opacity=".45"/>'+
+  '<path d="M96 120 c8 -13 22 -13 30 0" stroke="#7E6444" stroke-width="1.1" fill="none" opacity=".35"/>'+
+  '<rect width="300" height="225" fill="url(#'+id+'v)"/>'+
+  '<rect x="10" y="10" width="280" height="205" fill="none" stroke="#FBF3E4" stroke-width="1.2" opacity=".5"/>'+
+  '</svg>';
+}
+function artMoon(acc){
+  var id=uid();
+  return '<svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".4" y2="1">'+
+  '<stop offset="0" stop-color="#EFE7FB"/><stop offset=".6" stop-color="#E3D9F6"/><stop offset="1" stop-color="#D6C9EF"/></linearGradient></defs>'+
+  '<rect width="300" height="375" fill="url(#'+id+')"/>'+
+  '<circle cx="176" cy="122" r="66" fill="#FCF8FF" opacity="1"/>'+
+  '<circle cx="176" cy="122" r="66" fill="none" stroke="#B9A8DC" stroke-width="1" opacity=".55"/>'+
+  '<circle cx="88" cy="74" r="2.4" fill="#A493CB" opacity=".6"/>'+
+  '<circle cx="226" cy="52" r="1.8" fill="#A493CB" opacity=".5"/>'+
+  '<circle cx="252" cy="214" r="2" fill="#A493CB" opacity=".45"/>'+
+  '<path d="M0 268 C60 246 104 272 152 262 C204 251 250 268 300 256 V375 H0 Z" fill="#C3B2E6" opacity=".7"/>'+
+  '<path d="M0 300 C70 284 118 306 168 296 C216 286 258 300 300 292 V375 H0 Z" fill="#AC97D6" opacity=".55"/>'+
+  '<path d="M0 232 H300" stroke="#BFB0DE" stroke-width=".8" opacity=".35"/>'+
+  '<circle cx="150" cy="336" r="3" fill="'+acc+'" opacity=".5"/>'+
+  '</svg>';
+}
+function artGold(acc){
+  var id=uid();
+  return '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><radialGradient id="'+id+'" cx=".5" cy=".38" r=".72">'+
+  '<stop offset="0" stop-color="#2A2620"/><stop offset="1" stop-color="#100F0D"/></radialGradient></defs>'+
+  '<rect width="300" height="400" fill="url(#'+id+')"/>'+
+  '<circle cx="150" cy="166" r="86" fill="none" stroke="#C9A96A" stroke-width=".9" opacity=".55"/>'+
+  '<circle cx="150" cy="166" r="70" fill="none" stroke="#C9A96A" stroke-width=".6" opacity=".35"/>'+
+  '<path d="M150 92 l5 12 -5 12 -5 -12 z" fill="#D9BC85" opacity=".8"/>'+
+  '<path d="M64 330 C92 288 122 300 150 316 C178 332 208 300 236 318" stroke="#C9A96A" stroke-width=".9" fill="none" opacity=".4"/>'+
+  '<path d="M64 346 C92 304 122 316 150 332 C178 348 208 316 236 334" stroke="#C9A96A" stroke-width=".6" fill="none" opacity=".22"/>'+
+  '<circle cx="150" cy="166" r="3" fill="'+acc+'" opacity=".8"/>'+
+  '<circle cx="72" cy="120" r="1.6" fill="#C9A96A" opacity=".5"/>'+
+  '<circle cx="232" cy="214" r="1.6" fill="#C9A96A" opacity=".45"/>'+
+  '<circle cx="210" cy="86" r="1.2" fill="#C9A96A" opacity=".4"/>'+
+  '</svg>';
+}
+function artHanok(acc){
+  return '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<rect width="300" height="400" fill="#EFE8D6"/>'+
+  '<path d="M0 96 C48 62 102 46 150 46 C198 46 252 62 300 96" fill="#3E3A34" opacity=".9"/>'+
+  '<path d="M0 108 C50 76 104 60 150 60 C196 60 250 76 300 108" fill="#4A453D" opacity=".9"/>'+
+  '<path d="M8 108 H292" stroke="#2A2724" stroke-width="1.4" opacity=".7"/>'+
+  '<rect x="40" y="120" width="220" height="180" fill="#F7F1E1"/>'+
+  '<g stroke="#8D8478" stroke-width=".8" opacity=".8">'+
+  '<rect x="40" y="120" width="220" height="180" fill="none" stroke="#2A2724" stroke-width="1.6" opacity=".55"/>'+
+  '<path d="M95 120 V300 M150 120 V300 M205 120 V300"/>'+
+  '<path d="M40 165 H260 M40 210 H260 M40 255 H260"/>'+
+  '</g>'+
+  '<rect x="40" y="120" width="220" height="180" fill="#F7F1E1" opacity=".28"/>'+
+  '<path d="M0 300 H300" stroke="#2A2724" stroke-width="1.2" opacity=".5"/>'+
+  '<rect y="300" width="300" height="100" fill="#E6DDC7" opacity=".85"/>'+
+  '<circle cx="222" cy="336" r="15" fill="'+acc+'" opacity=".9"/>'+
+  '<path d="M216 336 h12 M222 330 v12" stroke="#F7EFE0" stroke-width="1.2" opacity=".9"/>'+
+  '<path d="M36 352 h44" stroke="#2A2724" stroke-width="1" opacity=".25"/>'+
+  '</svg>';
+}
 function artMag(acc){
   return '<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
   '<rect width="300" height="240" fill="#EDEBE7"/>'+
@@ -1131,6 +1809,13 @@ function mapArt(acc){
 function coverArt(theme,acc){
   if(theme==='mag') return artMag(acc);
   if(theme==='garden') return artFlower(acc);
+  if(theme==='navy') return artCrest(acc);
+  if(theme==='minimal') return artStudio(acc);
+  if(theme==='olive') return artOlive(acc);
+  if(theme==='film') return artFilm(acc);
+  if(theme==='lavender') return artMoon(acc);
+  if(theme==='champagne') return artGold(acc);
+  if(theme==='hanok') return artHanok(acc);
   return artArch(acc);
 }
 function sprig(acc){
@@ -1141,6 +1826,13 @@ function sprig(acc){
   '<ellipse cx="50" cy="24" rx="7" ry="2.8" transform="rotate(-44 50 24)" fill="#A9B79C" opacity=".8"/>'+
   '<circle cx="60" cy="16" r="5" fill="'+acc+'" opacity=".7"/>'+
   '<circle cx="30" cy="20" r="3" fill="'+acc+'" opacity=".45"/>'+
+  '</svg>';
+}
+
+function waveArt(acc){
+  return '<svg viewBox="0 0 300 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+
+  '<path d="M0 7 C36 0 54 14 90 7 C126 0 144 14 180 7 C216 0 234 14 270 7 C282 4.6 292 5 300 6" fill="none" stroke="'+acc+'" stroke-width="1" opacity=".55"/>'+
+  '<path d="M0 11 C36 4 54 18 90 11 C126 4 144 18 180 11 C216 4 234 18 270 11 C282 8.6 292 9 300 10" fill="none" stroke="'+acc+'" stroke-width=".7" opacity=".28"/>'+
   '</svg>';
 }
 
@@ -1156,8 +1848,29 @@ function media(cfg,which){
 }
 function effectiveAccent(cfg){return cfg.accent || ACCENT_DEFAULT[cfg.theme] || ACCENT_DEFAULT.cream}
 
-function ddayHTML(){
-  return '<div class="dday"><span class="dl">Wedding in</span><span class="dv" data-cd="dday">D-000</span></div>';
+function cdParts(iso){
+  var t=new Date(iso).getTime();
+  if(isNaN(t)) t=Date.now();
+  var diff=t-Date.now();
+  var passed=diff<=0;
+  var d=Math.max(0,diff);
+  var days=Math.floor(d/86400000);
+  var after=Math.floor(-diff/86400000);
+  return {
+    passed:passed,
+    days:days,
+    ddayText: passed ? (after===0?'D-DAY':'D+'+after) : 'D-'+days,
+    d: passed?'0':String(days),
+    h: passed?'0':pad(Math.floor(d%86400000/3600000)),
+    m: passed?'0':pad(Math.floor(d%3600000/60000)),
+    s: passed?'0':pad(Math.floor(d%60000/1000))
+  };
+}
+
+function ddayHTML(cfg){
+  var d=parseDate(cfg?cfg.date:'2027-05-22T13:00');
+  var c=cdParts(d.iso);
+  return '<div class="dday"><span class="dl">Wedding in</span><span class="dv" data-cd="dday">'+c.ddayText+'</span></div>';
 }
 
 function heroHTML(cfg,d){
@@ -1177,7 +1890,7 @@ function heroHTML(cfg,d){
           '<div class="mg-date"><b>'+esc(d.dateShort)+'</b><span>'+esc(d.y)+' '+esc(d.dowEn)+' · '+pad(d.h)+':'+pad(d.mi)+'</span></div>'+
           '<div class="mg-venue">'+esc(cfg.venue)+'</div>'+
         '</div>'+
-        (cfg.sections.dday?ddayHTML():'')+
+        (cfg.sections.dday?ddayHTML(cfg):'')+
       '</div></header>';
   }
   if(cfg.theme==='garden'){
@@ -1188,8 +1901,101 @@ function heroHTML(cfg,d){
       '<p class="g-en">'+esc(cfg.groomEn)+' &amp; '+esc(cfg.brideEn)+'</p>'+
       '<div class="g-photo">'+media(cfg,'cover')+'</div>'+
       '<p class="g-meta">'+esc(d.dateKo)+'<em>'+esc(d.time)+' · '+esc(cfg.venue)+'</em></p>'+
-      (cfg.sections.dday?ddayHTML():'')+
+      (cfg.sections.dday?ddayHTML(cfg):'')+
     '</header>';
+  }
+  if(cfg.theme==='navy'){
+    var mon=(cfg.groomEn||'D').charAt(0).toUpperCase()+'&'+(cfg.brideEn||'H').charAt(0).toUpperCase();
+    return '<header class="hero h-nv">'+
+      '<div class="nv-band">'+
+        '<span class="nv-top">The Wedding Of</span>'+
+        '<div class="nv-crest"><b>'+esc(mon)+'</b></div>'+
+        '<span class="nv-year">'+esc(d.y)+' · Seoul</span>'+
+      '</div>'+
+      '<div class="nv-body">'+
+        '<div class="nv-photo"><div class="inner">'+media(cfg,'cover')+'</div></div>'+
+        '<h1 class="nv-names"><span>'+esc(cfg.groom)+'</span><em>&amp;</em><span>'+esc(cfg.bride)+'</span></h1>'+
+        '<p class="nv-en">'+esc(cfg.groomEn)+' &amp; '+esc(cfg.brideEn)+'</p>'+
+        '<div class="nv-rule"><i></i><i></i></div>'+
+        '<p class="nv-meta">'+esc(d.dateKo)+'<em>'+esc(d.time)+' · '+esc(cfg.venue)+'</em></p>'+
+        (cfg.sections.dday?ddayHTML(cfg):'')+
+      '</div></header>';
+  }
+  if(cfg.theme==='minimal'){
+    return '<header class="hero h-mn">'+
+      '<div class="mn-top"><span>Invitation</span><span>N°01</span></div>'+
+      '<div class="mn-body">'+
+        '<p class="mn-date">'+esc(d.y)+'. '+pad(d.m)+'. '+pad(d.d)+'</p>'+
+        '<h1 class="mn-names"><span>'+esc(cfg.groom)+'</span><i></i><span>'+esc(cfg.bride)+'</span></h1>'+
+        '<p class="mn-en">'+esc(cfg.groomEn)+' &amp; '+esc(cfg.brideEn)+'</p>'+
+        '<div class="mn-photo">'+media(cfg,'cover')+'</div>'+
+        '<div class="mn-foot"><span>'+esc(d.time)+'</span><span>'+esc(cfg.venue)+'</span></div>'+
+        (cfg.sections.dday?ddayHTML(cfg):'')+
+      '</div></header>';
+  }
+  if(cfg.theme==='olive'){
+    return '<header class="hero h-ol">'+
+      '<p class="ol-hand">Save the Date</p>'+
+      '<h1 class="ol-names">'+esc(cfg.groom)+' <span>·</span> '+esc(cfg.bride)+'</h1>'+
+      '<p class="ol-en">'+esc(cfg.groomEn)+' &amp; '+esc(cfg.brideEn)+'</p>'+
+      '<div class="ol-photo"><div class="ol-wreath">'+wreathArt(acc)+'</div>'+
+        '<div class="inner">'+media(cfg,'cover')+'</div></div>'+
+      '<div class="ol-tag"><b>'+pad(d.m)+'.'+pad(d.d)+'</b><span>'+esc(d.dowEn)+' · '+pad(d.h)+':'+pad(d.mi)+'</span></div>'+
+      '<p class="ol-meta">'+esc(cfg.venue)+'</p>'+
+      (cfg.sections.dday?ddayHTML(cfg):'')+
+    '</header>';
+  }
+  if(cfg.theme==='film'){
+    var holes=''; for(var hi=0;hi<14;hi++) holes+='<i></i>';
+    return '<header class="hero h-fl">'+
+      '<div class="fl-strip">'+holes+'</div>'+
+      '<div class="fl-body">'+
+        '<div class="fl-kicker"><span>Kodak 400 · '+esc(d.y)+'</span><span>No. 05</span></div>'+
+        '<h1 class="fl-names">'+esc(cfg.groom)+'<em>&amp;</em>'+esc(cfg.bride)+'</h1>'+
+        '<div class="fl-photo"><div class="inner">'+media(cfg,'cover')+'</div>'+
+          '<span class="fl-cap">'+esc(d.y)+'.'+pad(d.m)+'.'+pad(d.d)+' · '+pad(d.h)+':'+pad(d.mi)+'</span></div>'+
+        '<p class="fl-stamp">Save the date</p>'+
+        '<p class="fl-meta">'+esc(d.dateKo)+'<em>'+esc(cfg.venue)+'</em></p>'+
+        (cfg.sections.dday?ddayHTML(cfg):'')+
+      '</div></header>';
+  }
+  if(cfg.theme==='lavender'){
+    return '<header class="hero h-lv">'+
+      '<p class="lv-kicker">Our Wedding Day</p>'+
+      '<h1 class="lv-names">'+esc(cfg.groom)+'<span class="lv-heart">♥</span>'+esc(cfg.bride)+'</h1>'+
+      '<p class="lv-en">'+esc(cfg.groomEn)+' &amp; '+esc(cfg.brideEn)+'</p>'+
+      '<div class="lv-photo">'+media(cfg,'cover')+'</div>'+
+      '<p class="lv-meta">'+esc(d.dateKo)+'<em>'+esc(d.time)+' · '+esc(cfg.venue)+'</em></p>'+
+      (cfg.sections.dday?ddayHTML(cfg):'')+
+      '<div class="lv-wave">'+waveArt(acc)+'</div>'+
+    '</header>';
+  }
+  if(cfg.theme==='champagne'){
+    return '<header class="hero h-ch">'+
+      '<div class="ch-frame">'+
+        '<p class="ch-top">Black Tie · '+esc(d.y)+'</p>'+
+        '<div class="ch-photo">'+media(cfg,'cover')+'</div>'+
+        '<h1 class="ch-names">'+esc(cfg.groom)+'<em>&amp;</em>'+esc(cfg.bride)+'</h1>'+
+        '<p class="ch-en">'+esc(cfg.groomEn)+' &amp; '+esc(cfg.brideEn)+'</p>'+
+        '<div class="ch-orn"><i></i>✦<i></i></div>'+
+        '<p class="ch-meta">'+esc(d.dateKo)+'<em>'+esc(d.time)+' · '+esc(cfg.venue)+'</em></p>'+
+        (cfg.sections.dday?ddayHTML(cfg):'')+
+      '</div>'+
+    '</header>';
+  }
+  if(cfg.theme==='hanok'){
+    var seal=String(cfg.groom||'김').charAt(0);
+    return '<header class="hero h-hk">'+
+      '<div class="hk-lattice"></div>'+
+      '<div class="hk-body">'+
+        '<p class="hk-vert">兩家之喜</p>'+
+        '<h1 class="hk-names">'+esc(cfg.groom)+' <span>·</span> '+esc(cfg.bride)+'</h1>'+
+        '<p class="hk-en">'+esc(cfg.groomEn)+' &amp; '+esc(cfg.brideEn)+'</p>'+
+        '<div class="hk-photo">'+media(cfg,'cover')+'</div>'+
+        '<div class="hk-seal">'+esc(seal)+'</div>'+
+        '<p class="hk-meta">'+esc(d.dateKo)+'<em>'+esc(d.time)+' · '+esc(cfg.venue)+'</em></p>'+
+        (cfg.sections.dday?ddayHTML(cfg):'')+
+      '</div></header>';
   }
   return '<header class="hero h-cream">'+
     '<div class="h-top"><span>The Wedding Of</span><span>'+esc(d.y)+' · Seoul</span></div>'+
@@ -1198,7 +2004,7 @@ function heroHTML(cfg,d){
     '<p class="h-en">'+esc(cfg.groomEn)+' &amp; '+esc(cfg.brideEn)+'</p>'+
     '<div class="h-rule"></div>'+
     '<p class="h-meta">'+esc(d.dateKo)+'<em>'+esc(d.time)+' · '+esc(cfg.venue)+'</em></p>'+
-    (cfg.sections.dday?ddayHTML():'')+
+    (cfg.sections.dday?ddayHTML(cfg):'')+
   '</header>';
 }
 
@@ -1246,6 +2052,7 @@ function calCells(d){
 }
 function calHTML(cfg,d,no){
   var dows='';
+  var cd=cdParts(d.iso);
   var labels=['일','월','화','수','목','금','토'];
   for(var i=0;i<7;i++) dows+='<div class="dow'+(i===0?' sun':'')+'">'+labels[i]+'</div>';
   return '<section class="sec s-cal">'+secHead(no,'The Date',d.y+'년 '+d.m+'월 '+d.d+'일')+
@@ -1253,10 +2060,10 @@ function calHTML(cfg,d,no){
       '<div class="cal-top"><b>'+esc(d.y)+'. '+pad(d.m)+'</b><span>'+esc(d.dow)+'요일 '+esc(d.time)+'</span></div>'+
       '<div class="cal-grid">'+dows+calCells(d)+'</div>'+
       '<div class="cd">'+
-        '<div class="cd-i"><b data-cd="d">0</b><span>DAYS</span></div>'+
-        '<div class="cd-i"><b data-cd="h">0</b><span>HOURS</span></div>'+
-        '<div class="cd-i"><b data-cd="m">0</b><span>MIN</span></div>'+
-        '<div class="cd-i"><b data-cd="s">0</b><span>SEC</span></div>'+
+        '<div class="cd-i"><b data-cd="d">'+cd.d+'</b><span>DAYS</span></div>'+
+        '<div class="cd-i"><b data-cd="h">'+cd.h+'</b><span>HOURS</span></div>'+
+        '<div class="cd-i"><b data-cd="m">'+cd.m+'</b><span>MIN</span></div>'+
+        '<div class="cd-i"><b data-cd="s">'+cd.s+'</b><span>SEC</span></div>'+
       '</div>'+
       '<p class="cd-note">'+esc(cfg.venue)+' · '+esc(d.time)+'</p>'+
     '</div></section>';
@@ -1270,7 +2077,11 @@ function galHTML(cfg,no){
       return '<img src="'+src+'" alt="갤러리 사진" />';
     });
   }else{
-    items=[artRings(acc),artLeaf(acc),artCloth(acc),artFlower(acc)];
+    if(cfg.theme==='champagne'){
+      items=[artGoldTile(acc,1),artGoldTile(acc,2),artGoldTile(acc,3),artGoldTile(acc,4)];
+    }else{
+      items=[artRings(acc),artLeaf(acc),artCloth(acc),artFlower(acc)];
+    }
   }
   var feat=items.length%2===1;
   var cells=items.map(function(inner,i){
@@ -1387,15 +2198,17 @@ function bgmButtonHTML(cfg){
   '</button>';
 }
 
-function buildInvite(cfg,withIntro){
+function buildInvite(cfg,withIntro,mini){
   var d=parseDate(cfg.date);
   var acc=effectiveAccent(cfg);
   var style='--acc:'+acc+';--acc-14:'+rgba(acc,.14)+';--acc-40:'+rgba(acc,.4)+
             ';--acc-06:'+rgba(acc,.06)+';--on-acc:'+(isLight(acc)?'#1B1714':'#FFFFFF');
   var bgm=(cfg.bgmOn && BGMS.indexOf(cfg.bgm)>=0)?cfg.bgm:'off';
-  var html='<div class="inv t-'+cfg.theme+' font-'+normFont(cfg.font)+'" id="invRoot"'+
+  var f=normFont(cfg.font);
+  var cls='inv t-'+cfg.theme+(f!=='auto'?' font-'+f:'');
+  var html='<div class="'+cls+'"'+(mini?' data-mini="1"':' id="invRoot"')+
     ' data-target="'+d.iso+'" data-bgm="'+bgm+'" data-intro="'+esc(cfg.intro||'none')+'" style="'+style+'">';
-  if(withIntro) html+=introHTML(cfg,d);
+  if(withIntro&&!mini) html+=introHTML(cfg,d);
   html+=heroHTML(cfg,d);
   var no=1;
   html+=greetHTML(cfg,no++);
@@ -1404,10 +2217,12 @@ function buildInvite(cfg,withIntro){
   if(cfg.sections.map) html+=locHTML(cfg,no++);
   if(cfg.sections.account){var a=accHTML(cfg,no); if(a){html+=a;no++;}}
   html+=closingHTML(cfg,d);
-  html+='<div class="lb" id="invLb" role="dialog" aria-label="사진 크게 보기">'+
-        '<button class="lb-close" type="button" aria-label="닫기">✕</button>'+
-        '<div class="lb-body"></div></div>';
-  html+=bgmButtonHTML(cfg);
+  if(!mini){
+    html+='<div class="lb" id="invLb" role="dialog" aria-label="사진 크게 보기">'+
+          '<button class="lb-close" type="button" aria-label="닫기">✕</button>'+
+          '<div class="lb-body"></div></div>';
+    html+=bgmButtonHTML(cfg);
+  }
   html+='</div>';
   return html;
 }
@@ -1654,6 +2469,7 @@ function inviteRuntime(){
   }
 
   function toggle(){
+    if(S.gestureStart){ S.gestureStart=false; return; }
     if(S.playing) stop(); else start();
   }
 
@@ -1683,6 +2499,9 @@ function inviteRuntime(){
     function go(){
       if(!S.enabled){ return; }
       if(start()){
+        S.gestureStart=true;
+        clearTimeout(S.gestureT);
+        S.gestureT=setTimeout(function(){ S.gestureStart=false },700);
         evs.forEach(function(k){document.removeEventListener(k,go,true)});
         S.armed=false;
       }else{
@@ -1847,9 +2666,15 @@ function toast(msg){
 }
 
 function syncUI(){
-  document.querySelectorAll('.theme-card').forEach(function(b){
+  var t=THEME(cfg.theme);
+  var cn=document.getElementById('curName'); if(cn) cn.textContent=t.ko;
+  var ce=document.getElementById('curEn'); if(ce) ce.textContent=t.en;
+  var cg=document.getElementById('curTags');
+  if(cg) cg.innerHTML=t.tags.map(function(x){return '<span>'+esc(x)+'</span>'}).join('');
+  document.querySelectorAll('#quickThemes .quick').forEach(function(b){
     b.classList.toggle('on',b.getAttribute('data-theme')===cfg.theme);
   });
+  paintCurThumb(false);
   document.querySelectorAll('#swRow .sw-c').forEach(function(b){
     b.classList.toggle('on',!!cfg.accent&&b.getAttribute('data-c')===cfg.accent);
   });
@@ -1911,6 +2736,8 @@ function replayIntro(){
   if(tmp.firstChild) r.insertBefore(tmp.firstChild,r.firstChild);
   var sc=document.getElementById('phoneScroll');
   if(sc) sc.scrollTop=0;
+  var ps=document.getElementById('peekScroll');
+  if(ps) ps.scrollTop=0;
   window.scrollTo({top:0,behavior:'auto'});
   toast('오프닝을 다시 재생해요');
 }
@@ -1926,14 +2753,12 @@ function bindEditor(){
       scheduleSave();
     });
   });
-  // theme
-  document.getElementById('themeGrid').addEventListener('click',function(e){
-    var b=e.target.closest('.theme-card'); if(!b) return;
-    cfg.theme=b.getAttribute('data-theme');
-    cfg.accent='';
-    cfg.font=defaultFont(cfg.theme);
-    render(false); scheduleSave();
-    toast('테마를 바꿨어요');
+  // theme (quick switch in editor)
+  var qrow=document.getElementById('quickThemes');
+  if(qrow) qrow.addEventListener('click',function(e){
+    var b=e.target.closest('.quick'); if(!b) return;
+    applyTheme(b.getAttribute('data-theme'));
+    toast(THEME(cfg.theme).ko+' 테마를 적용했어요');
   });
   // swatches
   document.getElementById('swRow').addEventListener('click',function(e){
@@ -2108,7 +2933,7 @@ function resizeImage(file,maxSide,quality,cb){
 function exportHTML(){
   var d=parseDate(cfg.date);
   var title=cfg.groom+' ♥ '+cfg.bride+' 결혼합니다';
-  var themeColor=cfg.theme==='mag'?'#FFFFFF':(cfg.theme==='garden'?'#FBF4EC':'#FAF8F5');
+  var themeColor=THEME(cfg.theme).bg;
   var out='<!DOCTYPE html>\n<html lang="ko">\n<head>\n'+
     '<meta charset="utf-8" />\n'+
     '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />\n'+
@@ -2160,12 +2985,191 @@ function closeSource(){
 }
 
 /* =========================================================
-   12. BOOT
+   12. SHOWROOM · PEEK · ROUTER
+   ========================================================= */
+var THEME_SHORT={cream:'크림',mag:'매거진',garden:'가든',navy:'네이비',minimal:'미니멀',
+  olive:'올리브',film:'필름',lavender:'라벤더',champagne:'샴페인',hanok:'한옥'};
+
+function themeBaseCfg(){
+  var c=JSON.parse(JSON.stringify(DEFAULTS));
+  FIELDS.forEach(function(k){ if(cfg[k]!=null) c[k]=cfg[k]; });
+  c.sections=JSON.parse(JSON.stringify(cfg.sections));
+  c.bgm=cfg.bgm; c.bgmOn=cfg.bgmOn; c.intro=cfg.intro;
+  c.cover=cfg.cover||''; c.gallery=(cfg.gallery||[]).slice(0,6);
+  return c;
+}
+function peekCfg(id){
+  var c=themeBaseCfg();
+  c.theme=id; c.accent=''; c.font='auto';
+  return c;
+}
+function miniCfg(id){
+  var c=peekCfg(id);
+  c.sections={dday:true, calendar:false, gallery:false, map:false, account:false};
+  c.cover=''; c.gallery=[];
+  return c;
+}
+function miniHTML(id){
+  return '<div class="sr-mini"><div class="sr-mini-in">'+buildInvite(miniCfg(id),false,true)+'</div></div>';
+}
+
+function fitMinis(){
+  var list=document.querySelectorAll('.sr-mini');
+  for(var i=0;i<list.length;i++){
+    var w=list[i].clientWidth||104;
+    list[i].style.setProperty('--s',(w/390).toFixed(4));
+  }
+}
+var thumbKey='';
+function paintCurThumb(force){
+  var box=document.getElementById('curThumb'); if(!box) return;
+  var key=cfg.theme+'|'+normFont(cfg.font)+'|'+effectiveAccent(cfg);
+  if(!force && key===thumbKey) return;
+  thumbKey=key;
+  box.innerHTML=miniHTML(cfg.theme);
+  var el=box.querySelector('.sr-mini');
+  if(el) el.style.setProperty('--s',((box.clientWidth||54)/390).toFixed(4));
+}
+
+function buildQuickThemes(){
+  var row=document.getElementById('quickThemes'); if(!row) return;
+  var html='';
+  THEMES.forEach(function(t){
+    html+='<button class="quick" type="button" data-theme="'+t.id+'" aria-label="'+esc(t.ko)+'">'+
+      '<i style="background:linear-gradient(165deg,'+t.bg+' 0 52%,'+t.accent+' 52% 100%)"></i>'+
+      '<span>'+esc(THEME_SHORT[t.id]||t.ko)+'</span></button>';
+  });
+  row.innerHTML=html;
+}
+
+function buildShowroom(){
+  var grid=document.getElementById('srGrid'); if(!grid) return;
+  var html='';
+  THEMES.forEach(function(t,i){
+    html+='<article class="sr-card" data-theme="'+t.id+'">'+
+      '<span class="sr-no">N°'+pad(i+1)+'</span>'+
+      '<div class="sr-phone">'+miniHTML(t.id)+'</div>'+
+      '<div class="sr-info">'+
+        '<div class="sr-name"><b>'+esc(t.ko)+'</b><small>'+esc(t.en)+'</small></div>'+
+        '<p class="sr-blurb">'+esc(t.blurb)+'</p>'+
+        '<div class="sr-tags">'+t.tags.map(function(x){return '<span>#'+esc(x)+'</span>'}).join('')+'</div>'+
+        '<p class="sr-venue"><i>◈</i>'+esc(t.venue)+'</p>'+
+        '<div class="sr-btns">'+
+          '<button class="sr-btn ghost" type="button" data-act="peek">미리보기</button>'+
+          '<button class="sr-btn" type="button" data-act="pick">이 테마로 만들기</button>'+
+        '</div>'+
+      '</div></article>';
+  });
+  grid.innerHTML=html;
+  fitMinis();
+}
+
+var peekTheme=null;
+function openPeek(id){
+  peekTheme=id;
+  var t=THEME(id);
+  var pn=document.getElementById('peekName'); if(pn) pn.textContent=t.ko;
+  var pe=document.getElementById('peekEn'); if(pe) pe.textContent=t.en+' · '+t.venue;
+  var host=document.getElementById('peekHost'); if(!host) return;
+  host.innerHTML=buildInvite(peekCfg(id),true,false);
+  var sc=document.getElementById('peekScroll'); if(sc) sc.scrollTop=0;
+  document.getElementById('peek').classList.add('open');
+  if(window.__invTickNow) window.__invTickNow();
+  if(window.__invBgmSync) window.__invBgmSync();
+}
+function closePeek(){
+  if(window.__invBgmPlaying && window.__invBgmPlaying() && window.__invBgmToggle){
+    window.__invBgmToggle();
+  }
+  document.getElementById('peek').classList.remove('open');
+  var host=document.getElementById('peekHost'); if(host) host.innerHTML='';
+  peekTheme=null;
+}
+
+function setChrome(route){
+  var t=THEME(cfg.theme);
+  var bn=document.getElementById('brandName');
+  var bs=document.getElementById('brandSub');
+  if(route==='editor'){
+    if(bn) bn.textContent=t.ko;
+    if(bs) bs.textContent=t.en;
+  }else{
+    if(bn) bn.textContent='청첩장 스튜디오';
+    if(bs) bs.textContent='10 Themes · Self Design';
+  }
+}
+function goShowroom(){
+  closePeek();
+  document.body.setAttribute('data-route','showroom');
+  var host=document.getElementById('preview'); if(host) host.innerHTML='';
+  setChrome('showroom');
+  fitMinis();
+  try{ window.scrollTo({top:0,behavior:'auto'}) }catch(e){ window.scrollTo(0,0) }
+}
+function goEditor(){
+  document.body.setAttribute('data-route','editor');
+  setChrome('editor');
+  document.getElementById('layout').setAttribute('data-view','edit');
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on',t.getAttribute('data-view')==='edit'); });
+  render(false,false);
+  try{ window.scrollTo({top:0,behavior:'auto'}) }catch(e){ window.scrollTo(0,0) }
+}
+function applyTheme(id){
+  cfg.theme=id; cfg.accent=''; cfg.font='auto';
+  saveCfg();
+  var route=document.body.getAttribute('data-route')||'editor';
+  setChrome(route);
+  if(route==='editor'){
+    render(false);
+  }else{
+    paintCurThumb(true);
+    syncUI();
+  }
+}
+function pickTheme(id){
+  closePeek();
+  applyTheme(id);
+  goEditor();
+  toast(THEME(id).ko+' 테마로 시작해요');
+}
+
+function bindShowroom(){
+  var grid=document.getElementById('srGrid');
+  if(grid) grid.addEventListener('click',function(e){
+    var card=e.target.closest('.sr-card'); if(!card) return;
+    var id=card.getAttribute('data-theme');
+    if(e.target.closest('[data-act="pick"]')){ pickTheme(id); return; }
+    if(e.target.closest('[data-act="peek"]')||e.target.closest('.sr-phone')){ openPeek(id); return; }
+  });
+  var pc=document.getElementById('peekClose');
+  if(pc) pc.addEventListener('click',closePeek);
+  var pk=document.getElementById('peek');
+  if(pk) pk.addEventListener('click',function(e){ if(e.target===this) closePeek(); });
+  var pp=document.getElementById('peekPick');
+  if(pp) pp.addEventListener('click',function(){ if(peekTheme) pickTheme(peekTheme); });
+  var back=document.getElementById('backBtn');
+  if(back) back.addEventListener('click',goShowroom);
+  var bs=document.getElementById('btnShowroom');
+  if(bs) bs.addEventListener('click',goShowroom);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && document.getElementById('peek').classList.contains('open')) closePeek();
+  });
+  window.addEventListener('resize',function(){
+    clearTimeout(window.__fitT);
+    window.__fitT=setTimeout(fitMinis,160);
+  });
+  window.addEventListener('load',fitMinis);
+}
+
+/* =========================================================
+   13. BOOT
    ========================================================= */
 document.body.classList.add('editing');
 buildSwatches();
+buildQuickThemes();
+buildShowroom();
 bindEditor();
-render(false,true);
+bindShowroom();
 inviteRuntime();
 (function(){
   var style=document.createElement('style');
@@ -2173,6 +3177,9 @@ inviteRuntime();
   style.textContent=INVITE_CSS;
   document.head.appendChild(style);
 })();
+goShowroom();
+setTimeout(fitMinis,60);
+setTimeout(fitMinis,400);
 </script>
 </body>
 </html>
