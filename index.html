@@ -2934,6 +2934,10 @@ function exportHTML(){
   var d=parseDate(cfg.date);
   var title=cfg.groom+' ♥ '+cfg.bride+' 결혼합니다';
   var themeColor=THEME(cfg.theme).bg;
+  var shellExtra='';
+  if(cfg.theme==='champagne'){
+    shellExtra='\nbody{background:#0E0D0B}\n@media (min-width:600px){.inv{box-shadow:0 20px 54px rgba(0,0,0,.55)}}\n';
+  }
   var out='<!DOCTYPE html>\n<html lang="ko">\n<head>\n'+
     '<meta charset="utf-8" />\n'+
     '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />\n'+
@@ -2942,7 +2946,7 @@ function exportHTML(){
     '<meta property="og:title" content="'+esc(title)+'" />\n'+
     '<meta property="og:description" content="'+esc(d.dateKo)+' '+esc(d.time)+' · '+esc(cfg.venue)+'" />\n'+
     '<!-- 원하는 웹폰트를 쓰려면 이 head 안에 폰트 링크를 넣으면 된다. 지금은 폰트 없이도 자연스럽게 보이도록 시스템 폰트로 대체된다. -->\n'+
-    '<style>'+INVITE_CSS+'\n'+SHELL_CSS+'</style>\n'+
+    '<style>'+INVITE_CSS+'\n'+SHELL_CSS+shellExtra+'</style>\n'+
     '</head>\n<body>\n'+
     buildInvite(cfg,true)+'\n'+
     '<script>('+inviteRuntime.toString()+')();<\/script>\n'+
